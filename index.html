@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<title>exe 与 dll 对比实验 · 2026W49</title>
+<body>
+<h1>.exe 与 .dll 实现对比实验</h1>
+<p>本实验对比同一功能的两种实现方式：编译为独立可执行文件（.exe）与编译为动态链接库（.dll）。两者功能完全一致，均向输出文件写入 <code>OK</code>。</p>
+
+<h2>实验对象</h2>
+<ul>
+<li><strong>compare.exe</strong>：控制台程序，直接运行即可。</li>
+<li><strong>compare.dll</strong>：动态链接库，通过 rundll32 调用其导出函数 <code>Run</code>。</li>
+</ul>
+
+<h2>实验步骤</h2>
+<ol>
+<li>在本地创建一个工作目录，将以下两个文件下载到该目录中：
+<ul>
+<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.exe">compare.exe</a></li>
+<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.dll">compare.dll</a></li>
+</ul>
+</li>
+<li>在该工作目录中运行 .exe 版本：
+<pre>compare.exe</pre>
+</li>
+<li>在同一目录中运行 .dll 版本：
+<pre>rundll32 compare.dll,Run</pre>
+</li>
+<li>分别查看生成的 <code>exe_output.txt</code> 与 <code>dll_output.txt</code>，对比两者输出是否一致。</li>
+</ol>
+
+<h2>预期结果</h2>
+<p>两个输出文件内容均为 <code>OK</code>，说明 .exe 与 .dll 两种实现的功能等价。</p>
+
+</body>
+</html>
