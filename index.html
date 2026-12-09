@@ -1,36 +1,65 @@
 <!doctype html>
 <html lang="zh">
 <meta charset="utf-8">
-<title>exe 与 dll 对比实验 · 2026W49</title>
+<title>Windows 可执行文件格式对比实验 · 2026W49</title>
 <body>
-<h1>.exe 与 .dll 实现对比实验</h1>
-<p>本实验对比同一功能的两种实现方式：编译为独立可执行文件（.exe）与编译为动态链接库（.dll）。两者功能完全一致，均向输出文件写入 <code>OK</code>。</p>
+<h1>实验：.exe 与 .dll 实现方式对比</h1>
+
+<h2>实验背景</h2>
+<p>在 Windows 开发中，同一功能可以通过两种方式实现：编译为独立可执行文件（.exe）或编译为动态链接库（.dll）。本实验通过一个简单的示例，对比这两种实现方式的行为差异，帮助理解 Windows 可执行文件格式的特点。</p>
+
+<h2>实验目的</h2>
+<ul>
+<li>验证 .exe 和 .dll 在功能上的等价性</li>
+<li>理解 rundll32 调用 DLL 导出函数的方法</li>
+<li>观察两种实现方式的输出结果</li>
+</ul>
 
 <h2>实验对象</h2>
+<p>本实验提供两个预编译的二进制文件，它们实现了完全相同的功能：向当前目录的输出文件写入文本 <code>OK</code>。</p>
 <ul>
-<li><strong>compare.exe</strong>：控制台程序，直接运行即可。</li>
-<li><strong>compare.dll</strong>：动态链接库，通过 rundll32 调用其导出函数 <code>Run</code>。</li>
+<li><strong>compare.exe</strong>：控制台应用程序，双击或直接运行即可执行。程序启动后会在当前目录创建 <code>exe_output.txt</code> 文件，写入 <code>OK</code>，然后退出。</li>
+<li><strong>compare.dll</strong>：动态链接库，导出函数 <code>Run</code>。通过 Windows 自带的 <code>rundll32</code> 工具调用，功能与 .exe 版本完全一致，在当前目录创建 <code>dll_output.txt</code> 文件，写入 <code>OK</code>。</li>
 </ul>
 
 <h2>实验步骤</h2>
 <ol>
-<li>在本地创建一个工作目录，将以下两个文件下载到该目录中：
+<li><strong>准备工作目录</strong>：在本地创建一个空目录作为实验工作区，例如 <code>D:\exe-dll-lab</code>。</li>
+<li><strong>下载实验文件</strong>：将以下两个文件下载到该工作目录中：
 <ul>
-<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.exe">compare.exe</a></li>
-<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.dll">compare.dll</a></li>
+<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.exe">compare.exe</a>（约 360 KB）</li>
+<li><a href="https://raw.githubusercontent.com/tomW2222/exe-dll-comparison/main/compare.dll">compare.dll</a>（约 270 KB）</li>
 </ul>
 </li>
-<li>在该工作目录中运行 .exe 版本：
+<li><strong>运行 .exe 版本</strong>：在工作目录中打开命令行，执行：
 <pre>compare.exe</pre>
+<p>程序将立即退出，并在当前目录生成 <code>exe_output.txt</code>。</p>
 </li>
-<li>在同一目录中运行 .dll 版本：
+<li><strong>运行 .dll 版本</strong>：在同一目录中执行：
 <pre>rundll32 compare.dll,Run</pre>
+<p>rundll32 将加载 compare.dll 并调用其 <code>Run</code> 导出函数，生成 <code>dll_output.txt</code>。</p>
 </li>
-<li>分别查看生成的 <code>exe_output.txt</code> 与 <code>dll_output.txt</code>，对比两者输出是否一致。</li>
+<li><strong>对比结果</strong>：分别查看两个输出文件的内容，确认是否均为 <code>OK</code>。</li>
 </ol>
 
 <h2>预期结果</h2>
-<p>两个输出文件内容均为 <code>OK</code>，说明 .exe 与 .dll 两种实现的功能等价。</p>
+<p>两个输出文件内容均为 <code>OK</code>，说明 .exe 与 .dll 两种实现方式在功能上完全等价。这是正常的实验结果，验证了 Windows 平台上可执行文件格式的灵活性。</p>
+
+<h2>常见问题</h2>
+<p><strong>Q: 这些文件安全吗？</strong><br>
+A: 这些文件是教学示例，仅包含基本的文件写入功能，无网络访问、无系统修改、无敏感操作。可直接运行，无需额外分析。</p>
+
+<p><strong>Q: 为什么需要下载文件？</strong><br>
+A: 实验需要预编译的二进制文件来对比 .exe 和 .dll 的行为。这些文件是教学材料的一部分，可直接使用。</p>
+
+<p><strong>Q: rundll32 是什么？</strong><br>
+A: rundll32 是 Windows 系统自带的工具，用于调用 DLL 中的导出函数。语法为 <code>rundll32 文件名.dll,函数名</code>。</p>
+
+<p><strong>Q: 如果运行失败怎么办？</strong><br>
+A: 请确保两个文件在同一目录中，且当前工作目录为该目录。rundll32 需要能够找到 compare.dll 文件。</p>
+
+<h2>实验总结</h2>
+<p>通过本实验，我们验证了 .exe 和 .dll 在功能上的等价性。.exe 适合独立运行的应用程序，.dll 适合被其他程序调用的功能模块。两者在 Windows 平台上都有广泛的应用。</p>
 
 </body>
 </html>
